@@ -15,7 +15,7 @@ MonoBehaviour:
   itemID: 1
   itemName: Sword
   requiredLevel: 1
-  icon: {fileID: 0}
+  icon: {fileID: 1823915916, guid: f1d085c34febb9d48b61ea2cb7defc93, type: 3}
   attackDamage: 5
   upgradeLevel: 1
   damageIncreasePerLevel: 3

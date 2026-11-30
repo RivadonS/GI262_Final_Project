@@ -1,9 +1,13 @@
 using UnityEngine;
-using UnityEngine.SceneManagement; // ต้องใช้ตัวนี้สำหรับการโหลดฉาก (Restart)
 using UnityEngine.InputSystem;     // สำหรับรับปุ่ม ESC
+using UnityEngine.SceneManagement; // ต้องใช้ตัวนี้สำหรับการโหลดฉาก (Restart)
 
 public class PauseMenu : MonoBehaviour
 {
+    [Header("Audio")]
+    public AudioSource uiAudioSource; // เก็บอ้างอิงถึง AudioSource สำหรับเล่นเสียง UI และไฟล์เสียง (AudioClip) ที่ต้องการเล่นเมื่อกดปุ่ม
+    public AudioClip clickSound;
+
     [Header("UI References")]
     public GameObject pauseMenuUI; // ลาก PauseMenuUI (Panel) มาใส่ช่องนี้
 
@@ -28,6 +32,11 @@ public class PauseMenu : MonoBehaviour
         // ถัากดปุ่ม ESC เฟรมนี้
         if (pauseAction.WasPressedThisFrame())
         {
+            if (InventoryUI.IsInventoryOpen)
+            {
+                if (InventoryUI.Instance != null) InventoryUI.Instance.CloseInventory();
+                return;
+            }
             if (GameIsPaused)
             {
                 Resume(); // ถ้าหยุดอยู่ ให้เล่นต่อ
@@ -69,15 +78,33 @@ public class PauseMenu : MonoBehaviour
         // เดี๋ยวเรามาทำ UI หน้า Option ซ้อนอีกที ตอนนี้ให้มันปริ้นข้อความไปก่อน
         Debug.Log("เปิดหน้าต่าง Options...");
     }
-
     public void QuitGame()
     {
+        StartCoroutine(QuitRoutine());//แทนที่จะสั่งปิดเกมหรือหยุด Play Mode ใน Unity Editor ทันที จะเริ่ม Coroutine เพื่อจัดการลำดับการเล่นเสียงให้เสร็จก่อน
+    }
+
+    private System.Collections.IEnumerator QuitRoutine()
+    {
+        if (uiAudioSource != null && clickSound != null)
+        {
+            uiAudioSource.PlayOneShot(clickSound); //เพื่อเล่นเสียงคลิกหนึ่งครั้ง
+            yield return new WaitForSecondsRealtime(clickSound.length);
+            //พื่อรอให้เสียงเล่นจบตามความยาวจริงของไฟล์เสียง โดยอิงเวลาจริง(real-time) ไม่ติดขัดแม้ตอน Pause ที่ Time.timeScale เป็น 0
+
+        }
+        else
+        {
+            yield return new WaitForSecondsRealtime(0.3f);
+        }
+
         Debug.Log("ออกจากเกม!");
         Application.Quit(); // คำสั่งนี้จะทำงานตอน Build เป็นไฟล์ .exe หรือ .apk แล้ว
 
-        // ทริคลับของ Senior: โค้ดชุดนี้จะทำงานแค่ใน Unity Editor เท่านั้น ช่วยให้เราเทสต์ปุ่ม Quit ได้
+         // ทริคลับของ Senior: โค้ดชุดนี้จะทำงานแค่ใน Unity Editor เท่านั้น ช่วยให้เราเทสต์ปุ่ม Quit ได้
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
     }
-}
+
+    
+    }

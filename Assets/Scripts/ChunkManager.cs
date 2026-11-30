@@ -3,14 +3,11 @@ using UnityEngine;
 
 public class ChunkManager : MonoBehaviour
 {
-    [Header("Chunk References (Auto-Filled)")]
+    [Header("Chunk References")]
     public Transform endPoint;
     public List<EnemySpawnPoint> enemySpawnPoints = new List<EnemySpawnPoint>();
+    public List<ItemSpawnPoint> itemSpawnPoints = new List<ItemSpawnPoint>();
 
-    // 💡 จุดต่อยอดสำหรับระบบ Inventory ในขั้นถัดไป (เช่น จุดเกิดหีบสมบัติ/ไอเทม)
-    // public List<ItemSpawnPoint> itemSpawnPoints = new List<ItemSpawnPoint>();
-
-    // ทำงานอัตโนมัติในหน้า Editor ตอนลากสคริปต์ใส่หรือแก้ไข Prefab (ประหยัดแรงและลดภาระ CPU ตอนรันเกม)
     private void OnValidate()
     {
         if (endPoint == null)
@@ -19,24 +16,21 @@ public class ChunkManager : MonoBehaviour
         }
     }
 
-    // สร้างปุ่มกดดึงจุดเกิดทั้งหมดแบบอัตโนมัติ (คลิกขวาที่ชื่อสคริปต์ หรือกดจุด 3 จุดมุมขวาบนของ Component)
+    // คลิกขวาที่ชื่อ Component หรือกดจุด 3 จุดมุมขวาบน เพื่อดึงจุดเกิดทั้งหมดใน Chunk อัตโนมัติ
     [ContextMenu("Auto-Find All Spawn Points")]
     public void AutoFindSpawnPoints()
     {
         enemySpawnPoints = new List<EnemySpawnPoint>(GetComponentsInChildren<EnemySpawnPoint>(true));
-        Debug.Log($"[{gameObject.name}] ดึงจุดเกิดศัตรูทั้งหมด {enemySpawnPoints.Count} จุดเรียบร้อย!");
+        itemSpawnPoints = new List<ItemSpawnPoint>(GetComponentsInChildren<ItemSpawnPoint>(true));
+        Debug.Log($"[{gameObject.name}] ดึงจุดเกิดศัตรู {enemySpawnPoints.Count} จุด และจุดเกิดไอเทม {itemSpawnPoints.Count} จุดเรียบร้อย!");
     }
 
-    // MapGenerator จะเรียกฟังก์ชันนี้ทันทีที่เสก Chunk นี้ลงฉาก
     public void InitializeChunk()
     {
-        // เผื่อกรณีลืมกดเซฟ Prefab ให้เช็คสำรองอีกที
         if (endPoint == null) endPoint = transform.Find("EndPoint");
-        if (enemySpawnPoints.Count == 0)
-        {
-            enemySpawnPoints.AddRange(GetComponentsInChildren<EnemySpawnPoint>());
-        }
 
-        // TODO: ในอนาคตสั่งเสกไอเทม/หีบสมบัติใน Chunk นี้ตรงนี้ได้เลย
+        // ล้างช่องว่าง (Missing/Null) ทิ้งโดยไม่บังคับดึงใหม่ เผื่อกรณีตั้งใจลบจุดเกิดบางจุดออก
+        enemySpawnPoints.RemoveAll(node => node == null);
+        itemSpawnPoints.RemoveAll(node => node == null);
     }
 }

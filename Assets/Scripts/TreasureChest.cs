@@ -44,7 +44,7 @@ public class TreasureChest : MonoBehaviour, IInteractable
     public string GetInteractPrompt()
     {
         if (isOpened) return "";
-        if (isLocked) return $"กด [E] เพื่อปลดล็อคหีบ (ต้องการกุญแจรหัส {lockID})";
+        if (isLocked) return $"Press [E]";
         return "กด [E] เพื่อเปิดหีบสมบัติ";
     }
 

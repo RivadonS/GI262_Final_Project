@@ -13,12 +13,12 @@ GameObject:
   - component: {fileID: 5263132148613838212}
   - component: {fileID: 6408336107376497182}
   m_Layer: 0
-  m_Name: ItemPickup
+  m_Name: ItemPickup(Key)
   m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3131982264375737853
 Transform:
   m_ObjectHideFlags: 0

@@ -36,7 +36,7 @@ public class ItemPickup : MonoBehaviour, IInteractable
 
     public string GetInteractPrompt()
     {
-        return itemData != null ? $"กด [E] เพื่อเก็บ {itemData.ItemName}" : "";
+        return itemData != null ? $"Press [E]" : "";
     }
 
     public void Interact(GameObject interactor)

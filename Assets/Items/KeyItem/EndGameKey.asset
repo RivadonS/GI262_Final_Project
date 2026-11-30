@@ -16,4 +16,4 @@ MonoBehaviour:
   itemName: EndGameKey
   requiredLevel: 1
   icon: {fileID: -67090433, guid: f4eebf36e99eacb4e93ae089d6676c97, type: 3}
-  unlockTargetID: 100
+  unlockTargetID: 200
