@@ -1664,6 +1664,8 @@ GameObject:
   - component: {fileID: 1007716291}
   - component: {fileID: 1007716292}
   - component: {fileID: 1007716294}
+  - component: {fileID: 1007716296}
+  - component: {fileID: 1007716295}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1799,16 +1801,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   coyoteTime: 0.2
-  attackPoint: {fileID: 1290127095}
-  attackRange: 1
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  attackCooldown: 0.2
-  interactRange: 1.5
-  interactLayer:
-    serializedVersion: 2
-    m_Bits: 4294967295
   moveAction:
     m_Name: Move
     m_Type: 0
@@ -1895,42 +1887,6 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
-  attackAction:
-    m_Name: Attack
-    m_Type: 0
-    m_ExpectedControlType: Button
-    m_Id: 92e9496d-c7b0-48e4-986e-9f38a1ad52c6
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 4a6bf99d-d0a7-4c33-ac6f-a1928cf4b8c1
-      m_Path: <Mouse>/leftButton
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Attack
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  interactAction:
-    m_Name: Interact
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 5799cb78-3a9a-4ce8-8c55-2650ba446085
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 7c161613-c9d9-4e92-afe2-5d6e18a9fe2f
-      m_Path: <Keyboard>/e
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Interact
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
 --- !u!114 &1007716292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2002,6 +1958,76 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   items: []
+--- !u!114 &1007716295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007716286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2dd6fc198d74304aaba15f07f453ea7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
+  attackPoint: {fileID: 1290127095}
+  attackRange: 0.8
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  attackCooldown: 0.5
+  attackAction:
+    m_Name: Attack
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 7909b922-4f9b-4983-85bd-3817d04ff77c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 1410b638-dde5-4379-a417-84a7ac16ac23
+      m_Path: <Mouse>/leftButton
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Attack
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+--- !u!114 &1007716296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007716286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d641f169248ee4ab2245df85ce6439, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
+  interactRange: 1.5
+  interactLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactAction:
+    m_Name: Interact
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 4245a2fb-29df-4e6c-a89e-5a3cd130f780
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 0c510ffa-d0ff-4a09-8195-9cbefeab8659
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1 &1290127094
 GameObject:
   m_ObjectHideFlags: 0
@@ -2449,7 +2475,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b1728f68a90a0f4d95b648c7193c078, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionPromptUI
-  playerController: {fileID: 1007716291}
+  playerInteractor: {fileID: 1007716296}
   promptPanel: {fileID: 657238995}
   promptText: {fileID: 349237712}
 --- !u!1 &1972703829
@@ -2809,6 +2835,8 @@ GameObject:
   - component: {fileID: 2110842063}
   - component: {fileID: 2110842062}
   - component: {fileID: 2110842064}
+  - component: {fileID: 2110842066}
+  - component: {fileID: 2110842065}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2888,18 +2916,45 @@ MonoBehaviour:
     spawnCount: 0
   weightDecayFactor: 0.5
   startPosition: {fileID: 369542200}
-  groundEnemies:
-  - {fileID: 1943452256062031854, guid: 9e9bae760c283ba4393553f46901b5af, type: 3}
-  flyingEnemies:
-  - {fileID: 5170668099779723359, guid: b07c4fc0f31aa0248b014e1621e86fa8, type: 3}
+  enemyManager: {fileID: 0}
+  lootDistributor: {fileID: 0}
+--- !u!114 &2110842065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110842061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d9091cd67713f74682fa8f5d2dc00b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootDistributor
   itemPickupPrefab: {fileID: 6408336107376497182, guid: c9733e2d71b83964a880f4431a96b045, type: 3}
   chestPrefab: {fileID: 938546741808205150, guid: 2546e3a7aa838284bb0b47532a08e61f, type: 3}
   chestRatio: 50
   randomItemPool:
   - {fileID: 11400000, guid: 539cfcfe804c4ca499d8c11661863947, type: 2}
-  availableKeys:
   - {fileID: 11400000, guid: 9d64cc00829d5db44b7573ade8560447, type: 2}
+  availableKeys:
   - {fileID: 11400000, guid: a6932a351865a384199b2f409f7ab1bf, type: 2}
+  - {fileID: 11400000, guid: 9d64cc00829d5db44b7573ade8560447, type: 2}
+--- !u!114 &2110842066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110842061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88a87bf8f356071438544591bfd5c127, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnManager
+  groundEnemies:
+  - {fileID: 5170668099779723359, guid: b07c4fc0f31aa0248b014e1621e86fa8, type: 3}
+  flyingEnemies:
+  - {fileID: 1943452256062031854, guid: 9e9bae760c283ba4393553f46901b5af, type: 3}
 --- !u!1001 &6825286159807189208
 PrefabInstance:
   m_ObjectHideFlags: 0

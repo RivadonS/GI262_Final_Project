@@ -63,7 +63,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChunkManager
   endPoint: {fileID: 4456162958945238001}
   enemySpawnPoints: []
-  itemSpawnPoints: []
+  itemSpawnPoints:
+  - {fileID: 6663350910163966841}
 --- !u!1 &2520692877330704953
 GameObject:
   m_ObjectHideFlags: 0
@@ -3381,8 +3382,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9150061431687509542, guid: c541bc3c2fccf794bbe38c779877aa5e, type: 3}
       propertyPath: spawnChance
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 9150061431687509542, guid: c541bc3c2fccf794bbe38c779877aa5e, type: 3}
+      propertyPath: specificItem
+      value: 
+      objectReference: {fileID: 11400000, guid: 9d64cc00829d5db44b7573ade8560447, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3393,3 +3398,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7523514897970026922, guid: c541bc3c2fccf794bbe38c779877aa5e, type: 3}
   m_PrefabInstance: {fileID: 2486961427137768799}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6663350910163966841 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9150061431687509542, guid: c541bc3c2fccf794bbe38c779877aa5e, type: 3}
+  m_PrefabInstance: {fileID: 2486961427137768799}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c43fe33e228a8c40a3f0c69bfeea589, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSpawnPoint

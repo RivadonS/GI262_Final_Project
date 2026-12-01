@@ -4,15 +4,15 @@ using TMPro;
 public class InteractionPromptUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerController playerController;
-    [SerializeField] private GameObject promptPanel; // กล่องพื้นหลังข้อความ (ลูกของ Object นี้)
+    [SerializeField] private PlayerInteractor playerInteractor;
+    [SerializeField] private GameObject promptPanel;
     [SerializeField] private TextMeshProUGUI promptText;
 
     private void Start()
     {
-        if (playerController == null)
+        if (playerInteractor == null)
         {
-            playerController = FindFirstObjectByType<PlayerController>();
+            playerInteractor = FindFirstObjectByType<PlayerInteractor>();
         }
 
         if (promptPanel != null) promptPanel.SetActive(false);
@@ -20,14 +20,13 @@ public class InteractionPromptUI : MonoBehaviour
 
     private void Update()
     {
-        // ซ่อนทันทีหากเกมกำลัง Pause, จบด่าน หรือเปิดหน้าต่างกระเป๋าอยู่
-        if (PauseMenu.GameIsPaused || playerController == null)
+        if (PauseMenu.GameIsPaused || playerInteractor == null)
         {
             if (promptPanel != null && promptPanel.activeSelf) promptPanel.SetActive(false);
             return;
         }
 
-        IInteractable target = playerController.CurrentInteractable;
+        IInteractable target = playerInteractor.CurrentInteractable;
         if (target != null && target.CanInteract())
         {
             if (promptPanel != null && !promptPanel.activeSelf) promptPanel.SetActive(true);

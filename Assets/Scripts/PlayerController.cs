@@ -1,11 +1,10 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Settings")]
+    [Header("Movement Settings")]
     public float moveSpeed = 8f;
     public float jumpForce = 12f;
     public float dashSpeed = 20f;
@@ -19,23 +18,8 @@ public class PlayerController : MonoBehaviour
     public float coyoteTime = 0.12f;
     private float coyoteTimer;
 
-    [Header("Combat Settings")]
-    public Transform attackPoint;
-    public float attackRange = 0.8f;
-    public LayerMask enemyLayer;
-    public float attackCooldown = 0.5f;
-    private float attackTimer = 0f;
-
-    [Header("Interaction Settings")]
-    public float interactRange = 1.5f;
-    public LayerMask interactLayer = -1; // ค่าเริ่มต้นค้นหาทุก Layer (สามารถปรับเจาะจงทีหลังได้)
-    private IInteractable currentInteractable;
-
-    // เปิดให้ระบบ UI ในระยะที่ 6 ดึงข้อความแจ้งเตือนไปแสดงบนหน้าจอได้
-    public IInteractable CurrentInteractable => currentInteractable;
-
-    [Header("Input Actions")]
-    public InputAction moveAction, jumpAction, dashAction, attackAction, interactAction;
+    [Header("Movement Inputs")]
+    public InputAction moveAction, jumpAction, dashAction;
 
     private Rigidbody2D rb;
     private bool canDoubleJump, isDashing;
@@ -55,8 +39,6 @@ public class PlayerController : MonoBehaviour
         moveAction.Enable();
         jumpAction.Enable();
         dashAction.Enable();
-        attackAction.Enable();
-        interactAction.Enable();
     }
 
     private void OnDisable()
@@ -64,16 +46,13 @@ public class PlayerController : MonoBehaviour
         moveAction.Disable();
         jumpAction.Disable();
         dashAction.Disable();
-        attackAction.Disable();
-        interactAction.Disable();
     }
 
     private void Update()
     {
         if (PauseMenu.GameIsPaused || isDashing) return;
-        attackTimer -= Time.deltaTime;
 
-        // 1. ระบบตรวจจับพื้นและ Coyote Time
+        // 1. ตรวจจับพื้นและ Coyote Time
         if (IsGrounded)
         {
             coyoteTimer = coyoteTime;
@@ -90,13 +69,9 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
 
             if (coyoteTimer > 0f)
-            {
                 coyoteTimer = 0f;
-            }
             else
-            {
                 canDoubleJump = false;
-            }
         }
 
         // 3. ระบบ Dash
@@ -105,20 +80,7 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(DashRoutine());
         }
 
-        // 4. ระบบโจมตี
-        bool isClickingUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-        if (attackAction.WasPressedThisFrame() && attackTimer <= 0f && !isClickingUI)
-        {
-            Attack();
-        }
-
-        // 5. ระบบตรวจจับและกดโต้ตอบวัตถุรอบตัว (ปุ่ม E)
-        DetectInteractable();
-        if (interactAction.WasPressedThisFrame() && currentInteractable != null)
-        {
-            currentInteractable.Interact(gameObject);
-        }
-
+        // 4. หันซ้าย-ขวา
         if (MoveInput.x != 0)
             transform.localScale = new Vector3(Mathf.Sign(MoveInput.x), 1f, 1f);
     }
@@ -126,44 +88,6 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         if (!isDashing) rb.linearVelocity = new Vector2(MoveInput.x * moveSpeed, rb.linearVelocity.y);
-    }
-
-    private void DetectInteractable()
-    {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, interactRange, interactLayer);
-        IInteractable closest = null;
-        float minDistance = float.MaxValue;
-
-        foreach (Collider2D hit in hits)
-        {
-            IInteractable interactable = hit.GetComponentInParent<IInteractable>();
-            if (interactable != null && interactable.CanInteract())
-            {
-                float dist = Vector2.Distance(transform.position, hit.transform.position);
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    closest = interactable;
-                }
-            }
-        }
-
-        currentInteractable = closest;
-    }
-
-    private void Attack()
-    {
-        attackTimer = attackCooldown;
-        Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
-
-        foreach (Collider2D enemyCollider in hitEnemies)
-        {
-            Enemy enemyScript = enemyCollider.GetComponent<Enemy>();
-            if (enemyScript != null)
-            {
-                enemyScript.TakeDamage(playerStats.GetAttackDamage());
-            }
-        }
     }
 
     private IEnumerator DashRoutine()
@@ -181,20 +105,10 @@ public class PlayerController : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (attackPoint != null)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(attackPoint.position, attackRange);
-        }
-
         if (groundCheck != null)
         {
             Gizmos.color = Color.green;
             Gizmos.DrawWireCube(groundCheck.position, groundCheckSize);
         }
-
-        // วาดวงกลมสีเหลืองแสดงระยะกดปุ่มโต้ตอบ
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, interactRange);
     }
 }
