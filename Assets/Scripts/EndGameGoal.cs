@@ -59,7 +59,7 @@ public class EndGameGoal : MonoBehaviour, IInteractable
 
     public string GetInteractPrompt()
     {
-        return CanInteract() ? $"กด [E] เพื่อไขประตูสู่ปราสาท (ต้องการกุญแจรหัส {lockID})" : "";
+        return CanInteract() ? $"Press [E]  (Need Key {lockID})" : "";
     }
 
     public void Interact(GameObject interactor)

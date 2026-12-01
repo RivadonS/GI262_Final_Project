@@ -38,6 +38,18 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: BG1
+    uniqueID: 2460851489
+    locked: 0
+  - name: BG2
+    uniqueID: 1068868131
+    locked: 0
+  - name: BG3
+    uniqueID: 1374275013
+    locked: 0
+  - name: BG4
+    uniqueID: 1829791369
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
