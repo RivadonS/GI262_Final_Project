@@ -51,6 +51,13 @@ public class MapGenerator : MonoBehaviour
         if (startChunk != null)
             phase1Chunks.Add(PlaceChunk(startChunk, ref nextSpawnPos));
 
+        // เพิ่ม 2 บรรทัดนี้: บังคับตั้งจุดเกิดเริ่มต้นให้ตรงกับจุดเริ่มแมปเสมอ
+        PlayerStats playerStats = FindFirstObjectByType<PlayerStats>();
+        if (playerStats != null && startPosition != null)
+        {
+            playerStats.SetCheckpoint(startPosition.position);
+        }
+
         // 2. สุ่มวาง Chunk ช่วงแรก
         for (int i = 0; i < chunksBeforeCheckpoint; i++)
         {
