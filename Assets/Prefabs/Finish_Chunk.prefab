@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4151345321805251797}
   - component: {fileID: 5919101889397384353}
   - component: {fileID: 2737084254112492715}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Finish_Chunk
   m_TagString: Untagged
   m_Icon: {fileID: 0}

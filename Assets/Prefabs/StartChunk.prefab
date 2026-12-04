@@ -2133,7 +2133,7 @@ GameObject:
   - component: {fileID: 3234522887307656014}
   - component: {fileID: 6710756707825295375}
   - component: {fileID: 8923463105715901739}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: StartChunk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2195,7 +2195,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8506711091041761855}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: EndPoint
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
@@ -2268,6 +2268,10 @@ PrefabInstance:
     - target: {fileID: 8477490312298838221, guid: c541bc3c2fccf794bbe38c779877aa5e, type: 3}
       propertyPath: m_Name
       value: ItemSpawnPoint
+      objectReference: {fileID: 0}
+    - target: {fileID: 8477490312298838221, guid: c541bc3c2fccf794bbe38c779877aa5e, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 9150061431687509542, guid: c541bc3c2fccf794bbe38c779877aa5e, type: 3}
       propertyPath: spawnMode
